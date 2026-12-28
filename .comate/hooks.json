@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|run_command|Shell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .comate/hooks/guard-shell-delete.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|delete_file|Write|Edit|Delete",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .comate/hooks/track-java-edits.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .comate/hooks/mall-stop-check.py",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

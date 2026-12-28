@@ -1,0 +1,14 @@
+target/
+node_modules/
+dist/
+.mysql-data/
+.mysql.sock
+.mysql.sock.lock
+.mysql.pid
+.mysql.err
+.mysql-init.log
+uploads/
+*.log
+.idea/
+.vscode/
+.DS_Store

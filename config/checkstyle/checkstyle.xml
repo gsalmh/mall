@@ -1,0 +1,195 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+    mall 项目 Checkstyle 规则
+    基于 Sun 风格 + Google 风格，适配项目实际编码约定
+-->
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="severity" value="error"/>
+    <property name="fileExtensions" value="java"/>
+
+    <!-- ====== 文件级别检查 ====== -->
+
+    <!-- 文件末尾空行 -->
+    <module name="NewlineAtEndOfFile"/>
+
+    <!-- 禁止使用 tab 缩进 -->
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!-- 禁止行尾空白 -->
+    <module name="RegexpSingleline">
+        <property name="format" value="\s+$"/>
+        <property name="message" value="行尾有多余空白字符"/>
+        <property name="minimum" value="0"/>
+        <property name="maximum" value="0"/>
+    </module>
+
+    <!-- 每行最大长度 120 -->
+    <module name="LineLength">
+        <property name="max" value="120"/>
+        <property name="ignorePattern" value="^package |^import |// @see|http://|https://"/>
+    </module>
+
+    <!-- ====== Java AST 检查 ====== -->
+    <module name="TreeWalker">
+
+        <!-- ====== 命名规范 ====== -->
+        <module name="PackageName">
+            <property name="format" value="^com[.]mall[.]\w+([.][a-z]\w+)*$"/>
+        </module>
+        <module name="TypeName">
+            <property name="format" value="^[A-Z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="MethodName">
+            <property name="format" value="^[a-z][a-zA-Z0-9_]*$"/>
+        </module>
+        <module name="MemberName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="ParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="LocalVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+            <property name="allowOneCharVarInForLoop" value="true"/>
+        </module>
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+        </module>
+        <module name="StaticVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="LambdaParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="PatternVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="RecordComponentName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+
+        <!-- ====== 导入规范 ====== -->
+
+        <!-- 禁止 import sun.* -->
+        <module name="IllegalImport"/>
+
+        <!-- 禁止冗余 import -->
+        <module name="RedundantImport"/>
+
+        <!-- 未使用的 import -->
+        <module name="UnusedImports"/>
+
+        <!-- import 顺序：java → javax → org → com → 静态导入 -->
+        <module name="CustomImportOrder">
+            <property name="customImportOrderRules"
+                      value="STANDARD_JAVA_PACKAGE###SPECIAL_IMPORTS###THIRD_PARTY_PACKAGE###STATIC"/>
+            <property name="specialImportsRegExp" value="^javax\."/>
+            <property name="thirdPartyPackageRegExp" value="^org\."/>
+            <property name="sortImportsInGroupAlphabetically" value="true"/>
+            <property name="separateLineBetweenGroups" value="true"/>
+        </module>
+
+        <!-- ====== 代码风格 ====== -->
+
+        <!-- 4 空格缩进 -->
+        <module name="Indentation">
+            <property name="basicOffset" value="4"/>
+            <property name="braceAdjustment" value="0"/>
+            <property name="caseIndent" value="4"/>
+            <property name="throwsIndent" value="8"/>
+            <property name="arrayInitIndent" value="4"/>
+            <property name="lineWrappingIndentation" value="8"/>
+            <property name="forceStrictCondition" value="false"/>
+        </module>
+
+        <!-- 花括号风格: 行尾大括号 -->
+        <module name="LeftCurly">
+            <property name="option" value="eol"/>
+        </module>
+        <module name="RightCurly">
+            <property name="option" value="alone"/>
+            <property name="tokens" value="LITERAL_ELSE, LITERAL_CATCH, LITERAL_FINALLY, LITERAL_IF"/>
+        </module>
+
+        <!-- 一个声明占一行 -->
+        <module name="OneStatementPerLine"/>
+
+        <!-- 一个顶层类一个文件 -->
+        <module name="OneTopLevelClass"/>
+
+        <!-- 方法体最大行数 -->
+        <module name="MethodLength">
+            <property name="max" value="80"/>
+            <property name="countEmpty" value="false"/>
+        </module>
+
+        <!-- 参数数量 -->
+        <module name="ParameterNumber">
+            <property name="max" value="7"/>
+        </module>
+
+        <!-- 空块必须有注释或 {} -->
+        <module name="EmptyBlock">
+            <property name="option" value="text"/>
+        </module>
+
+        <!-- 空 catch 块必须有注释 -->
+        <module name="EmptyCatchBlock">
+            <property name="exceptionVariableName" value="expected|ignore"/>
+        </module>
+
+        <!-- 避免空语句 -->
+        <module name="EmptyStatement"/>
+
+        <!-- ====== 可见性 ====== -->
+
+        <!-- 类成员变量必须 private（常量除外） -->
+        <module name="VisibilityModifier">
+            <property name="packageAllowed" value="false"/>
+            <property name="protectedAllowed" value="false"/>
+            <property name="allowPublicFinalFields" value="true"/>
+            <property name="allowPublicImmutableFields" value="true"/>
+        </module>
+
+        <!-- ====== 编码规范 ====== -->
+
+        <!-- 禁止使用 System.out.println / System.err -->
+        <module name="RegexpSinglelineJava">
+            <property name="format" value="System\.(out|err)\.print(ln|f)?\("/>
+            <property name="message" value="禁止使用 System.out/err 打印，请使用日志框架"/>
+        </module>
+
+        <!-- 禁止使用 e.printStackTrace() -->
+        <module name="RegexpSinglelineJava">
+            <property name="format" value="\.printStackTrace\(\)"/>
+            <property name="message" value="禁止使用 printStackTrace，请使用日志框架记录异常"/>
+        </module>
+
+        <!-- switch 要有 default -->
+        <module name="MissingSwitchDefault"/>
+
+        <!-- equals() 应处理 null 参数 -->
+        <module name="EqualsAvoidNull"/>
+
+        <!-- ====== 注释规范 ====== -->
+
+        <!-- Javadoc 风格检查 -->
+        <module name="JavadocStyle">
+            <property name="checkFirstSentence" value="false"/>
+        </module>
+
+        <!-- 禁止 //TODO 进入主分支（允许 // FIXME / // HACK） -->
+        <module name="TodoComment">
+            <property name="format" value="(TODO|FIXME)"/>
+            <property name="severity" value="warning"/>
+        </module>
+
+    </module>
+</module>
